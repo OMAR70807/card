@@ -1,0 +1,137 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Player Carousel
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <style>
+   /* Hide scrollbar for horizontal scroll container */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+ </head>
+ <body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+  <div class="max-w-xl w-full bg-white rounded-lg shadow-lg p-6 relative">
+   <button aria-label="Previous player" class="absolute top-1/2 -left-6 transform -translate-y-1/2 bg-white border border-gray-300 rounded-full p-2 shadow hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" id="prevBtn">
+    <i class="fas fa-chevron-left text-gray-700 text-xl">
+    </i>
+   </button>
+   <button aria-label="Next player" class="absolute top-1/2 -right-6 transform -translate-y-1/2 bg-white border border-gray-300 rounded-full p-2 shadow hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" id="nextBtn">
+    <i class="fas fa-chevron-right text-gray-700 text-xl">
+    </i>
+   </button>
+   <div class="overflow-hidden" id="carousel">
+    <div class="flex transition-transform duration-500 ease-in-out" id="carouselInner" style="width: 300%">
+     <!-- Player 1 -->
+     <div class="w-full flex-shrink-0 px-6">
+      <div class="flex flex-col items-center text-center">
+       <img alt="Portrait of a male soccer player wearing a red jersey, short black hair, smiling confidently" class="rounded-full w-48 h-48 object-cover mb-4 shadow-md" height="200" loading="lazy" src="https://storage.googleapis.com/a1aa/image/ea162308-9b34-42f6-464a-7f309f1477ad.jpg" width="200"/>
+       <h2 class="text-2xl font-semibold text-gray-900 mb-1">
+        John Smith
+       </h2>
+       <p class="text-indigo-600 font-medium mb-2">
+        Forward
+       </p>
+       <p class="text-gray-700 max-w-xs">
+        John Smith is a dynamic forward known for his speed and precision on the field. He has scored 15 goals this season.
+       </p>
+      </div>
+     </div>
+     <!-- Player 2 -->
+     <div class="w-full flex-shrink-0 px-6">
+      <div class="flex flex-col items-center text-center">
+       <img alt="Portrait of a female basketball player wearing a blue jersey, curly hair tied back, focused expression" class="rounded-full w-48 h-48 object-cover mb-4 shadow-md" height="200" loading="lazy" src="https://storage.googleapis.com/a1aa/image/7d2d37e8-21b2-4276-ab30-e4af04a849a2.jpg" width="200"/>
+       <h2 class="text-2xl font-semibold text-gray-900 mb-1">
+        Emily Johnson
+       </h2>
+       <p class="text-indigo-600 font-medium mb-2">
+        Guard
+       </p>
+       <p class="text-gray-700 max-w-xs">
+        Emily Johnson is a skilled guard with excellent ball handling and defensive skills. She averages 8 assists per game.
+       </p>
+      </div>
+     </div>
+     <!-- Player 3 -->
+     <div class="w-full flex-shrink-0 px-6">
+      <div class="flex flex-col items-center text-center">
+       <img alt="Portrait of a male tennis player wearing a white cap and shirt, holding a racket, determined look" class="rounded-full w-48 h-48 object-cover mb-4 shadow-md" height="200" loading="lazy" src="https://storage.googleapis.com/a1aa/image/9940236a-c046-40ba-ed47-85f4602d3619.jpg" width="200"/>
+       <h2 class="text-2xl font-semibold text-gray-900 mb-1">
+        Michael Lee
+       </h2>
+       <p class="text-indigo-600 font-medium mb-2">
+        Tennis Player
+       </p>
+       <p class="text-gray-700 max-w-xs">
+        Michael Lee is a top-ranked tennis player known for his powerful serve and agility on the court. He has won 3 tournaments this year.
+       </p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+   const carouselInner = document.getElementById("carouselInner");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const totalItems = 3;
+    let currentIndex = 0;
+
+    function updateCarousel() {
+      carouselInner.style.transform = `translateX(-${(100 / totalItems) * currentIndex}%)`;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+      updateCarousel();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % totalItems;
+      updateCarousel();
+    });
+
+    // Optional: swipe support for mobile
+    let startX = 0;
+    let isDragging = false;
+
+    carouselInner.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+    });
+
+    carouselInner.addEventListener("touchmove", (e) => {
+      if (!isDragging) return;
+      const currentX = e.touches[0].clientX;
+      const diffX = currentX - startX;
+      // Prevent horizontal scroll while dragging
+      if (Math.abs(diffX) > 10) e.preventDefault();
+    }, { passive: false });
+
+    carouselInner.addEventListener("touchend", (e) => {
+      if (!isDragging) return;
+      const endX = e.changedTouches[0].clientX;
+      const diffX = endX - startX;
+      if (diffX > 50) {
+        // Swipe right
+        currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+        updateCarousel();
+      } else if (diffX < -50) {
+        // Swipe left
+        currentIndex = (currentIndex + 1) % totalItems;
+        updateCarousel();
+      }
+      isDragging = false;
+    });
+  </script>
+ </body>
+</html>

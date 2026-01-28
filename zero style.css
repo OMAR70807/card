@@ -1,0 +1,78 @@
+body {
+  background: #888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.diagram {
+  position: relative;
+  width: 500px;
+  height: 500px;
+}
+
+/* Central circle */
+.center-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 250px;
+  height: 250px;
+  background: #dcdcdc;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Small circles */
+.small-circle {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: #dcdcdc;
+  border-radius: 50%;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Positions */
+.top-left { top: 40px; left: 40px; }
+.top-right { top: 40px; right: 40px; }
+.bottom-left { bottom: 40px; left: 40px; }
+.bottom-right { bottom: 40px; right: 40px; }
+
+/* Lines connecting circles */
+.line {
+  position: absolute;
+  width: 2px;
+  background: white;
+  transform-origin: center;
+}
+
+.line-top-left {
+  top: 180px;
+  left: 180px;
+  width: 140px;
+  transform: rotate(225deg);
+}
+
+.line-top-right {
+  top: 180px;
+  right: 180px;
+  width: 140px;
+  transform: rotate(-225deg);
+}
+
+.line-bottom-left {
+  bottom: 180px;
+  left: 180px;
+  width: 140px;
+  transform: rotate(-45deg);
+}
+
+.line-bottom-right {
+  bottom: 180px;
+  right: 180px;
+  width: 140px;
+  transform: rotate(45deg);
+}
